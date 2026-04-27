@@ -1,11 +1,9 @@
 import BrandAnimation from "./components/BrandAnimation";
+import ElevatingBrands from "./components/ElevatingBrands";
 import HeroSection from "./components/HeroSection";
 import HowItWorks from "./components/HowItWorks";
-import ImageGridScroll from "./components/ImageGridScroll";
 import IntroScreen from "./components/IntroScreen";
-import LocationSection from "./components/LocationSection";
 import WhyRawdose from "./components/WhyRawdose";
-
 export default function Home() {
   return (
     <div className="bg-[#080808] text-white">
@@ -154,8 +152,8 @@ export default function Home() {
       {/* ── WHY RAWDOSE ── */}
       <WhyRawdose />
 
-
-     
+      {/* ── ELEVATING BRANDS ── */}
+      <ElevatingBrands />
 
       {/* ── BRAND ANIMATION ── */}
       <BrandAnimation />
@@ -234,8 +232,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── LOCATIONS ── */}
-      <LocationSection />
+
 
       {/* ── CTA ── */}
       <section id="cta" className="py-52 px-8 md:px-16" style={{ background: "linear-gradient(135deg, #af2d05 0%, #f15a24 50%, #f7931e 100%)" }}>
@@ -266,7 +263,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* ── FOOTER ── */}
       <footer className="py-20 px-8 md:px-16 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
