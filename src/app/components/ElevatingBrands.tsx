@@ -71,7 +71,7 @@ export default function ElevatingBrands() {
           rotationX: gsap.utils.random(-45, 45),
         },
         {
-          autoAlpha: 1, // FORCE opaque arrival
+          autoAlpha: 1, 
           scale: gsap.utils.random(3.5, 6.5), 
           z: 14000,
           yPercent: -2200,
@@ -90,7 +90,7 @@ export default function ElevatingBrands() {
       0.5
     );
 
-    tl.to(orb, { scale: 1.8, autoAlpha: 0.25, yPercent: -40 }, 0);
+    tl.to(orb, { scale: 1.4, autoAlpha: 0.6, yPercent: -30 }, 0);
 
     return () => {
       ScrollTrigger.getAll().forEach(st => st.kill());
@@ -101,41 +101,43 @@ export default function ElevatingBrands() {
     <section
       ref={sectionRef}
       className="relative overflow-hidden"
-      style={{ background: "#080808", height: "100vh" }}
+      style={{ background: "#000", height: "100vh" }}
     >
-      {/* ── BACKGROUND SIDE ── */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-40">
+      {/* ── BACKGROUND ── */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+        {/* MUCH BRIGHTER and Sharper Orb to avoid the "muddy" look */}
         <div 
           ref={orbRef}
           style={{
-            width: "80vw",
-            height: "80vw",
-            background: "radial-gradient(circle, #f7d794 0%, #ff6b6b 40%, #4834d4 75%, transparent 100%)",
-            filter: "blur(180px)",
+            width: "60vw",
+            height: "60vw",
+            background: "radial-gradient(circle, rgba(247,215,148,1) 0%, rgba(255,107,107,0.8) 30%, rgba(72,52,212,0.5) 60%, transparent 100%)",
+            filter: "blur(100px)", // Reduced blur for clarity
             borderRadius: "100%",
-            // Removed mixBlendMode: "screen" to prevent images from looking washed out/transparent
+            opacity: 0.8,
           }}
         />
-        <div className="absolute inset-0 flex items-center justify-center opacity-10">
-            {[2, 4, 6, 8].map((i) => (
-                <div key={i} className="absolute border border-white/30 rounded-full" style={{ width: `${i * 12}vw`, height: `${i * 12}vw` }} />
+        <div className="absolute inset-0 flex items-center justify-center">
+            {[2, 4, 6].map((i) => (
+                <div key={i} className="absolute border border-white/10 rounded-full" style={{ width: `${i * 15}vw`, height: `${i * 15}vw` }} />
             ))}
         </div>
       </div>
 
       <div 
         ref={headingRef}
-        className="absolute left-[6vw] top-[50%] -translate-y-[50%] z-50 pointer-events-none"
+        className="absolute left-[8vw] top-[50%] -translate-y-[50%] z-50 pointer-events-none"
         style={{ opacity: 0 }}
       >
         <h2 style={{
-          fontSize: "clamp(3rem, 8vw, 10rem)",
+          fontSize: "clamp(3.5rem, 9vw, 11rem)",
           fontWeight: 950,
-          lineHeight: 0.85,
-          letterSpacing: "-0.04em",
+          lineHeight: 0.82,
+          letterSpacing: "-0.05em",
           color: "#fff",
           textTransform: "uppercase",
           margin: 0,
+          textShadow: "0 10px 30px rgba(0,0,0,0.5)"
         }}>
           FIND A<br />
           RAWDOSE<br />
@@ -162,10 +164,9 @@ export default function ElevatingBrands() {
             <img
               src={`${CDN}/${img}`}
               alt=""
-              className="w-full h-full object-cover rounded-md shadow-[0_45px_100px_-20px_rgba(0,0,0,1)] border border-white/5"
-              style={{ display: "block" }} // ensure image is fully opaque
+              className="w-full h-full object-cover rounded-md shadow-2xl border border-white/10"
+              style={{ display: "block", opacity: 1 }} // Explicitly clear
             />
-            {/* Removed the dark overlay div that might be reducing punch/transparency */}
           </div>
         ))}
       </div>
