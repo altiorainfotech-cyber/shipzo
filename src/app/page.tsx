@@ -1,5 +1,5 @@
 import BrandAnimation from "./components/BrandAnimation";
-import ElevatingBrands from "./components/ElevatingBrands";
+import ScrollArcGallery from "./components/ScrollArcGallery";
 import HeroSection from "./components/HeroSection";
 import HowItWorks from "./components/HowItWorks";
 import IntroScreen from "./components/IntroScreen";
@@ -153,7 +153,7 @@ export default function Home() {
       <WhyRawdose />
 
       {/* ── ELEVATING BRANDS ── */}
-      <ElevatingBrands />
+      <ScrollArcGallery />
 
       {/* ── BRAND ANIMATION ── */}
       <BrandAnimation />
@@ -263,6 +263,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* ── SCROLL ARC GALLERY ── */}
+      <ScrollArcGallery />
+
       {/* ── FOOTER ── */}
       <footer className="py-20 px-8 md:px-16 border-t border-white/5">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
